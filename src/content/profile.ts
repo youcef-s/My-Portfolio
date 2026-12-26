@@ -13,7 +13,7 @@ export type ProfileLink = {
 
 export const profile = {
   /** Canonical origin. Feeds metadataBase, the sitemap and robots.txt. */
-  url: "https://youssef-labtaimi.vercel.app",
+  url: "https://ylabtaimi.nastu.net",
   firstName: "Youssef",
   lastName: "Labtaimi",
   title: "Full Stack Developer",

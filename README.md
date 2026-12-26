@@ -2,7 +2,7 @@
 
 Personal site. Single page, statically prerendered, no client-side data fetching.
 
-**Live:** https://youssef-labtaimi.vercel.app
+**Live:** https://ylabtaimi.nastu.net
 
 ## Stack
 
