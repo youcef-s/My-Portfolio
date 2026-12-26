@@ -2,7 +2,6 @@ import atjConsulting from "@/assets/atj-consulting.webp";
 import digieye from "@/assets/digieye.webp";
 import rlinks from "@/assets/rlinks.webp";
 import type { LogoName } from "@/components/logos";
-import type { ReviewSample } from "@/components/ReviewSample";
 import type { Figure } from "@/lib/screenshot";
 
 export type Role = {
@@ -21,10 +20,8 @@ export type Role = {
   employment: string;
   highlights: string[];
   stack: string[];
-  /** Product shot from the role, shown beside the text. */
+  /** Shown beside the text: a product shot, or an example of the work when it had no interface. */
   shot?: Figure;
-  /** For roles whose output was judgement rather than an interface. */
-  sample?: ReviewSample;
 };
 
 /**
@@ -56,6 +53,7 @@ export const experience: Role[] = [
     shot: {
       kind: "screenshot",
       image: digieye,
+      cover: { tint: "#2ba6f7", detail: { x: 750, y: 328, w: 388, h: 208 } },
       alt: "The Flowstream visual orchestration canvas: a node graph wiring Odoo, RabbitMQ and Databricks through agent, validation and text-to-SQL steps out to a dashboard, WhatsApp, email and webhooks, with a searchable component palette on the left.",
     },
   },
@@ -74,7 +72,8 @@ export const experience: Role[] = [
     shot: {
       kind: "screenshot",
       image: rlinks,
-      alt: "The restaurant dashboard: sidebar navigation for stats, orders, menu, dispatch and users, a row of menu section tiles, and a grid of products with prices in dirhams alongside controls to add products and options.",
+      cover: { tint: "#38adb6", detail: { x: 1317, y: 544, w: 804, h: 386 } },
+      alt: "The restaurant dashboard: sidebar navigation for stats, orders, menu, dispatch and users, a row of menu section tiles, and a grid of breakfast dishes with photos and prices in dirhams, alongside controls to add products and options.",
     },
   },
   {
@@ -92,20 +91,32 @@ export const experience: Role[] = [
       "Stress-tested models to surface edge cases and failure modes.",
     ],
     stack: ["Code review", "Python", "JavaScript", "C++", "Model evaluation"],
-    sample: {
-      task: "Judge a candidate implementation against its prompt and say whether it ships.",
-      code: `function chunk(items, size) {
-  const out = [];
-  for (let i = 0; i < items.length; i += size) {
-    out.push(items.slice(i, i + size));
-  }
-  return out;
-}`,
-      flagged: [2],
-      finding:
-        "Correct for every size the prompt showed. At size = 0 the counter never advances, so the loop runs forever and the worker hangs instead of throwing. Rejected, with the failing input attached.",
-      caption:
-        "Illustrative of the review pattern. Real submissions are covered by the contributor agreement.",
+    shot: {
+      kind: "review",
+      review: {
+        prompt: "Write chunk(list, n): split a list into groups of n.",
+        answers: [
+          {
+            name: "Answer A",
+            rank: "2nd",
+            code: ["for (let i = 0; i < list.length; i += n)", "  out.push(list.slice(i, i + n));"],
+            key: 0,
+          },
+          {
+            name: "Answer B",
+            rank: "1st",
+            code: ['if (n < 1) throw new RangeError("n < 1");', "for (let i = 0; i < list.length; i += n)", "  out.push(list.slice(i, i + n));"],
+            key: 0,
+          },
+        ],
+        tests: [
+          { input: "3 items, n = 2", results: [{ ok: true, text: "correct" }, { ok: true, text: "correct" }] },
+          { input: "Empty list", results: [{ ok: true, text: "correct" }, { ok: true, text: "correct" }] },
+          { input: "n = 0", results: [{ ok: false, text: "never ends" }, { ok: true, text: "throws" }] },
+        ],
+        fix: "A gets the size check that B already has.",
+      },
+      alt: "An example of the review work: one prompt, two AI answers in JavaScript, and three tests run on both. Both answers handle ordinary lists. With a group size of 0, answer A never ends and answer B throws an error, so B ranks first and A is repaired with the missing check.",
     },
   },
   {
@@ -126,6 +137,7 @@ export const experience: Role[] = [
     shot: {
       kind: "screenshot",
       image: atjConsulting,
+      cover: { tint: "#17c1e8", detail: { x: 34, y: 217, w: 234, h: 223 }, zoom: 1.5 },
       alt: "The SwiftBroadcast operator dashboard: contact, message and device counters beside a campaigns panel, with navigation for devices, contacts and campaigns.",
     },
   },

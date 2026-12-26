@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import digieye from "@/assets/digieye.webp";
 import ftTranscendence from "@/assets/ft-transcendence.webp";
 import rlinks from "@/assets/rlinks.webp";
@@ -38,6 +38,34 @@ const deck = [
   { image: ftTranscendence, name: "ft_transcendence", href: "#projects", place: "bottom-0 left-[26%] w-[62%] rotate-[4deg]", tag: "bottom-2.5 left-2.5" },
 ];
 
+/** A transparent pixel, for the widths where the deck is not shown. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+/**
+ * The deck is the largest thing on the first screen, so its captures load
+ * right away instead of lazily. The media query matches the breakpoint that
+ * shows the deck: a plain eager image would also download on phones, where it
+ * is hidden.
+ */
+function DeckImage({ image }: { image: StaticImageData }) {
+  const {
+    props: { srcSet, sizes, style, ...img },
+  } = getImageProps({ src: image, alt: "", sizes: "460px", loading: "eager" });
+
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={srcSet} sizes={sizes} />
+      <img
+        {...img}
+        src={BLANK}
+        alt=""
+        className="h-auto w-full bg-cover"
+        style={{ ...style, backgroundImage: `url("${image.blurDataURL}")` }}
+      />
+    </picture>
+  );
+}
+
 function WorkDeck() {
   return (
     <div className="relative aspect-square w-full ml-auto max-w-[min(500px,62svh)]">
@@ -49,7 +77,7 @@ function WorkDeck() {
           style={delay(200 + i * 90)}
         >
           {/* Decorative here: the same capture is described in full below. */}
-          <Image src={image} alt="" placeholder="blur" sizes="460px" className="h-auto w-full" />
+          <DeckImage image={image} />
           <span
             className={`absolute rounded-full border border-white/10 bg-bg/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur-md transition-colors duration-300 group-hover/shot:bg-lime group-hover/shot:text-on-lime ${tag}`}
           >

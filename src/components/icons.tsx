@@ -105,3 +105,11 @@ export function CloseIcon({ className }: IconProps) {
     </Stroked>
   );
 }
+
+export function CheckIcon({ className }: IconProps) {
+  return (
+    <Stroked className={className}>
+      <path d="m3 8.6 3.2 3.2L13 4.8" />
+    </Stroked>
+  );
+}

@@ -60,7 +60,9 @@ export function Lightbox({
               <div className="overflow-hidden rounded-[20px] border border-rule-2 bg-surface">
                 {full}
                 <div className="flex items-center justify-between gap-4 border-t border-rule py-2 pr-2 pl-5">
-                  <p className="text-[14px] font-medium text-ink-2">{title}</p>
+                  <p className="text-[14px] font-medium text-ink-2">
+                    {title}
+                  </p>
                   <form method="dialog">
                     <button
                       type="submit"

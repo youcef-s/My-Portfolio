@@ -5,7 +5,6 @@ import { Logo } from "./logos";
 import { RailFill, Spotlight } from "./motion";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
-import { ReviewSample } from "./ReviewSample";
 
 /** The employer, with its mark when it has one. The underline stays on the name. */
 function Employer({ role }: { role: Role }) {
@@ -89,7 +88,7 @@ export function Experience() {
 
               <Spotlight
                 className={`spotlight overflow-hidden rounded-[28px] border border-rule bg-surface transition-colors hover:border-rule-2 ${
-                  role.shot ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]" : ""
+                  role.shot ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,330px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,390px)]" : ""
                 }`}
               >
                 <div className="p-[clamp(22px,3vw,36px)]">
@@ -127,17 +126,17 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
-
-                  {role.sample ? <ReviewSample sample={role.sample} /> : null}
                 </div>
 
-                {/* Runs off the card's right and bottom edges on wide screens,
-                    which shows the interface at a readable size. */}
+                {/* Fills the card's right side on wide screens, edge to edge. */}
                 {role.shot ? (
                   <Figure
                     figure={role.shot}
                     name={role.company}
-                    className="mx-2.5 mb-2.5 aspect-[16/10] rounded-[20px] lg:mt-9 lg:mr-0 lg:mb-0 lg:ml-0 lg:aspect-auto lg:min-h-[300px] lg:rounded-none lg:rounded-tl-[20px] lg:border-t lg:border-l lg:border-rule-2 lg:[&>img]:absolute lg:[&>img]:inset-0"
+                    // A capture is cropped to the slot; a drawn example sets its own height.
+                    className={`mx-2.5 mb-2.5 rounded-[20px] lg:m-0 lg:min-h-[420px] lg:rounded-none ${
+                      role.shot.kind === "screenshot" ? "aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto" : ""
+                    }`}
                     sizes="(max-width: 1023px) 100vw, 800px"
                   />
                 ) : null}
