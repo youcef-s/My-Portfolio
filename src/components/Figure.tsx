@@ -1,56 +1,68 @@
 import Image from "next/image";
-import { DIAGRAMS } from "./diagrams";
-import { PeekReveal } from "./PeekReveal";
 import type { Figure as FigureData } from "@/lib/screenshot";
+import { DIAGRAMS } from "./diagrams";
+import { Lightbox } from "./Lightbox";
 
 /**
- * The visual attached to a project. Screenshots are real captures; diagrams are
- * drawn here in the site's own tokens to explain work that has no interface.
- * The toggle names whichever it is, so nothing is called a screenshot that is
- * not one.
+ * The visual attached to a role or a project, shown whole in its slot and
+ * opening at full size. Screenshots are real captures; diagrams are drawn here
+ * in the site's own tokens to explain work that has no interface. The title
+ * names whichever it is, so nothing is called a screenshot that is not one.
  */
 export function Figure({
   figure,
-  peek,
-  fade = "bg",
-  framed = true,
-  controlClassName,
+  name,
   sizes,
-  className,
+  className = "",
 }: {
   figure: FigureData;
-  peek?: string;
-  fade?: "bg" | "surface";
-  framed?: boolean;
-  controlClassName?: string;
-  sizes?: string;
+  /** The role or project the visual belongs to. */
+  name: string;
+  sizes: string;
   className?: string;
 }) {
-  const isShot = figure.kind === "screenshot";
-  const Diagram = isShot ? null : DIAGRAMS[figure.diagram];
+  if (figure.kind === "screenshot") {
+    return (
+      <Lightbox
+        title={`${name} screenshot`}
+        className={className}
+        thumbnail={
+          <Image
+            src={figure.image}
+            alt={figure.alt}
+            placeholder="blur"
+            sizes={sizes}
+            className="size-full object-cover object-left-top"
+          />
+        }
+        full={
+          <Image
+            src={figure.image}
+            alt={figure.alt}
+            placeholder="blur"
+            sizes="92vw"
+            className="h-auto max-h-[80svh] w-auto max-w-[min(92vw,1400px)]"
+          />
+        }
+      />
+    );
+  }
 
+  const Diagram = DIAGRAMS[figure.diagram];
   return (
-    <PeekReveal
-      label={isShot ? "screenshot" : "diagram"}
-      peek={peek}
-      fade={fade}
-      framed={framed}
-      controlClassName={controlClassName}
+    <Lightbox
+      title={`${name} diagram`}
       className={className}
-    >
-      {isShot ? (
-        <Image
-          src={figure.image}
-          alt={figure.alt}
-          placeholder="blur"
-          sizes={sizes ?? "(max-width: 900px) 100vw, 700px"}
-          className="h-auto w-full"
-        />
-      ) : (
+      thumbnail={
         <figure role="img" aria-label={figure.alt}>
-          {Diagram ? <Diagram /> : null}
+          <Diagram />
         </figure>
-      )}
-    </PeekReveal>
+      }
+      full={
+        <figure role="img" aria-label={figure.alt} className="w-[min(92vw,1100px,calc(80svh*320/176))]">
+          <Diagram />
+        </figure>
+      }
+    />
   );
 }

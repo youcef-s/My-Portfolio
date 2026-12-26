@@ -113,9 +113,9 @@ export function SslDiagram() {
         </g>
       ))}
       <Arrow x1={115} y1={100} x2={115} y2={118} />
-      <Box x={40} y={122} w={240} h={24} label="64 compression rounds, state carried forward" />
-      <Arrow x1={228} y1={134} x2={252} y2={134} accent />
-      <Note x={256} y={137} accent>digest</Note>
+      <Box x={12} y={122} w={236} h={24} label="64 compression rounds, state carried forward" />
+      <Arrow x1={248} y1={134} x2={270} y2={134} accent />
+      <Note x={275} y={136.5} accent>digest</Note>
       <Note x={12} y={116}>No library calls.</Note>
     </Frame>
   );

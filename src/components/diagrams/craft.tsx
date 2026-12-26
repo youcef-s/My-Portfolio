@@ -80,12 +80,13 @@ export function PushSwapDiagram() {
       <Arrow x1={70} y1={80} x2={98} y2={80} label="push chunk" />
       <Box x={102} y={34} w={54} h={92} label="" />
       <Note x={129} y={48} anchor="middle">stack B</Note>
-      <Arrow x1={129} y1={130} x2={39} y2={130} label="rotate back in order" />
+      <Arrow x1={129} y1={140} x2={39} y2={140} label="rotate back in order" />
       <Box x={172} y={34} w={136} h={22} label="11 instructions only" accent />
       <Box x={172} y={62} w={136} h={22} label="sa sb ss pa pb ra rb rr" />
       <Box x={172} y={90} w={136} h={22} label="rra rrb rrr" />
       <Note x={172} y={132}>500 integers, under 5500 moves:</Note>
-      <Note x={172} y={142} accent>chunked radix beats quicksort here.</Note>
+      <Note x={172} y={143} accent>chunked radix beats</Note>
+      <Note x={172} y={154} accent>quicksort here.</Note>
     </Frame>
   );
 }

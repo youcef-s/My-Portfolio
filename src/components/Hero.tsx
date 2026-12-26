@@ -1,3 +1,8 @@
+import Image from "next/image";
+import digieye from "@/assets/digieye.webp";
+import ftTranscendence from "@/assets/ft-transcendence.webp";
+import rlinks from "@/assets/rlinks.webp";
+import { roleId } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { ArrowUpRightIcon } from "./icons";
 import { Magnetic, Spotlight } from "./motion";
@@ -14,7 +19,7 @@ function NameLine({ text, from, className = "" }: { text: string; from: number; 
   return (
     <span aria-hidden="true" className={`block overflow-hidden pb-[0.06em] ${className}`}>
       {[...text].map((char, i) => (
-        <span key={i} className="inline-block animate-char" style={delay(from + i * 45)}>
+        <span key={i} className="inline-block animate-char" style={delay(from + i * 25)}>
           {char}
         </span>
       ))}
@@ -22,31 +27,37 @@ function NameLine({ text, from, className = "" }: { text: string; from: number; 
   );
 }
 
-/** Text set on a circle, turning slowly around the arrow into the page. */
-function OrbitBadge() {
-  const label = "Open to work · Full stack developer · ";
+/**
+ * Real captures from the work below, laid out as a loose stack. Each one links
+ * to where it is described. Left out on narrow screens, where the first
+ * capture is a short scroll away and the name needs the room.
+ */
+const deck = [
+  { image: rlinks, name: "RLinks", href: `#${roleId("RLinks")}`, place: "top-0 right-0 w-[72%] rotate-[5deg] brightness-75", tag: "top-2.5 right-2.5" },
+  { image: digieye, name: "DIGIEYE", href: `#${roleId("DIGIEYE")}`, place: "top-[23%] left-[4%] w-[88%] -rotate-[2deg]", tag: "bottom-2.5 left-2.5" },
+  { image: ftTranscendence, name: "ft_transcendence", href: "#projects", place: "bottom-0 left-[26%] w-[62%] rotate-[4deg]", tag: "bottom-2.5 left-2.5" },
+];
+
+function WorkDeck() {
   return (
-    <a
-      href="#work"
-      aria-label="Scroll to experience"
-      className="group relative grid size-[132px] flex-none place-items-center rounded-full"
-    >
-      <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full animate-spin-slow">
-        <defs>
-          <path id="orbit" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-        </defs>
-        {/* textLength stretches the label to exactly one lap, so it neither
-            overlaps itself nor leaves a gap where the ends meet. */}
-        <text className="fill-ink-2 font-mono text-[7.4px] uppercase">
-          <textPath href="#orbit" textLength="237" lengthAdjust="spacing">
-            {label}
-          </textPath>
-        </text>
-      </svg>
-      <span className="grid size-14 place-items-center rounded-full bg-lime text-on-lime transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
-        <ArrowUpRightIcon className="size-5 rotate-90" />
-      </span>
-    </a>
+    <div className="relative aspect-square w-full ml-auto max-w-[min(500px,62svh)]">
+      {deck.map(({ image, name, href, place, tag }, i) => (
+        <a
+          key={name}
+          href={href}
+          className={`group/shot absolute block animate-rise-in overflow-hidden rounded-[18px] border border-white/10 bg-surface shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] transition-[rotate,scale,filter,border-color] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:z-10 hover:scale-[1.04] hover:rotate-0 hover:border-lime/60 hover:brightness-100 focus-visible:z-10 focus-visible:rotate-0 focus-visible:brightness-100 ${place}`}
+          style={delay(200 + i * 90)}
+        >
+          {/* Decorative here: the same capture is described in full below. */}
+          <Image src={image} alt="" placeholder="blur" sizes="460px" className="h-auto w-full" />
+          <span
+            className={`absolute rounded-full border border-white/10 bg-bg/85 px-3 py-1 text-[12px] font-medium text-ink backdrop-blur-md transition-colors duration-300 group-hover/shot:bg-lime group-hover/shot:text-on-lime ${tag}`}
+          >
+            {name}
+          </span>
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -65,35 +76,37 @@ export function Hero() {
         <div className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover/hero:opacity-100 [background:radial-gradient(520px_circle_at_var(--mx)_var(--my),var(--glow),transparent_60%)]" />
       </div>
 
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <p
-          className="inline-flex animate-rise-in items-center gap-2.5 rounded-full border border-rule-2 bg-surface/60 py-1.5 pr-4 pl-3 text-[13px] font-medium text-ink-2 backdrop-blur"
-          style={delay(100)}
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping-soft rounded-full bg-lime" />
-            <span className="relative size-2 rounded-full bg-lime" />
-          </span>
-          Available for full-stack roles
-        </p>
+      <div className="mx-auto grid w-full max-w-[1240px] items-center gap-x-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
+        <div>
+          <p
+            className="inline-flex animate-rise-in items-center gap-2.5 rounded-full border border-rule-2 bg-surface/60 py-1.5 pr-4 pl-3 text-[13px] font-medium text-ink-2 backdrop-blur"
+            style={delay(0)}
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inset-0 animate-ping-soft rounded-full bg-lime" />
+              <span className="relative size-2 rounded-full bg-lime" />
+            </span>
+            Available for full-stack roles
+          </p>
 
-        {/* Sized by whichever runs out first, width or height, and every gap
-            below is in svh, so the whole hero fits one screen under the
-            floating header on a short laptop as well as a tall monitor. */}
-        <h1
-          aria-label={`${profile.firstName} ${profile.lastName}`}
-          className="mt-[clamp(16px,3.5svh,36px)] font-display text-[clamp(56px,min(16.5vw,21svh),240px)] leading-[0.84] font-extrabold tracking-[-0.055em] [font-variation-settings:'opsz'_96]"
-        >
-          <NameLine text={profile.firstName} from={250} />
-          <NameLine
-            text={profile.lastName}
-            from={250 + profile.firstName.length * 45}
-            className="text-accent"
-          />
-        </h1>
+          {/* Sized by whichever runs out first, width or height, and every gap
+              below is in svh, so the whole hero fits one screen under the
+              floating header on a short laptop as well as a tall monitor. */}
+          <h1
+            aria-label={`${profile.firstName} ${profile.lastName}`}
+            className="mt-[clamp(16px,3.5svh,36px)] font-display text-[clamp(56px,min(16.5vw,21svh),240px)] lg:text-[clamp(56px,min(12.6vw,21svh),184px)] leading-[0.84] font-extrabold tracking-[-0.055em] [font-variation-settings:'opsz'_96]"
+          >
+            <NameLine text={profile.firstName} from={60} />
+            <NameLine
+              text={profile.lastName}
+              from={60 + profile.firstName.length * 25}
+              className="text-accent"
+            />
+          </h1>
 
-        <div className="mt-[clamp(20px,4.5svh,52px)] grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-          <div className="animate-rise-in" style={delay(1000)}>
+          {/* Slides without fading: this is the largest text on a phone, and
+              holding it back would hold back the whole first paint. */}
+          <div className="mt-[clamp(20px,4.5svh,52px)] animate-slide-in">
             {/* One word visible at a time; the first is repeated at the end so
                 the loop wraps without a jump. Screen readers get the list. */}
             <p className="font-display text-[clamp(24px,min(3.4vw,5svh),44px)] leading-[1.15] font-semibold tracking-[-0.03em]">
@@ -136,10 +149,10 @@ export function Hero() {
               </Magnetic>
             </div>
           </div>
+        </div>
 
-          <div className="hidden animate-rise-in lg:block" style={delay(1300)}>
-            <OrbitBadge />
-          </div>
+        <div className="hidden lg:block">
+          <WorkDeck />
         </div>
       </div>
     </Spotlight>

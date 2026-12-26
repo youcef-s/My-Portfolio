@@ -7,7 +7,7 @@ export const PALETTE = {
   bg: "#09090a",
   ink: "#f3f3ee",
   ink2: "#a9a9a2",
-  ink3: "#74746d",
+  ink3: "#8a8a83",
   rule: "#222225",
   accent: "#c6ff2e",
 } as const;

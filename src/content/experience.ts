@@ -21,11 +21,20 @@ export type Role = {
   employment: string;
   highlights: string[];
   stack: string[];
-  /** Product shot from the role, shown under the stack chips. */
+  /** Product shot from the role, shown beside the text. */
   shot?: Figure;
   /** For roles whose output was judgement rather than an interface. */
   sample?: ReviewSample;
 };
+
+/**
+ * What fills the time since the last role. A note rather than a `Role`: it sits
+ * on the timeline as one line, without a card, and is not counted as a role.
+ */
+export const current = {
+  period: "Since 10.2025",
+  note: "Freelancing and working on projects at 1337.",
+} as const;
 
 export const experience: Role[] = [
   {
@@ -128,3 +137,6 @@ export const experience: Role[] = [
  */
 const years = experience.flatMap((role) => role.period.match(/\d{4}/g) ?? []).map(Number);
 export const roleYears = `${Math.min(...years)}-${Math.max(...years)}`;
+
+/** The role's anchor on the page, so the hero can link to it. */
+export const roleId = (company: string) => company.toLowerCase().replace(/[^a-z0-9]+/g, "-");

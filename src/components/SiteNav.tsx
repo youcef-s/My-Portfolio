@@ -68,14 +68,15 @@ export function SiteNav() {
           <a
             href="#top"
             aria-label={`${profile.firstName} ${profile.lastName}, back to top`}
-            className={`group flex h-12 items-center gap-3 rounded-full border pr-5 pl-1.5 backdrop-blur-xl transition-colors duration-500 ${
+            className={`group flex h-12 items-center gap-3 rounded-full border pr-1.5 pl-1.5 sm:pr-5 md:pr-1.5 lg:pr-5 backdrop-blur-xl transition-colors duration-500 ${
               stuck ? "border-rule bg-surface/75" : "border-transparent"
             }`}
           >
-            <span className="grid size-9 place-items-center rounded-full bg-lime font-display text-[15px] font-extrabold tracking-[-0.04em] text-on-lime transition-transform duration-500 group-hover:rotate-[360deg]">
+            <span className="grid size-9 flex-none place-items-center rounded-full bg-lime font-display text-[15px] font-extrabold tracking-[-0.04em] text-on-lime transition-transform duration-500 group-hover:rotate-[360deg]">
               YL
             </span>
-            <span className="hidden text-[14.5px] font-semibold tracking-[-0.01em] sm:inline">
+            {/* Steps aside between md and lg, where the links need its room. */}
+            <span className="hidden text-[14.5px] font-semibold tracking-[-0.01em] whitespace-nowrap sm:inline md:hidden lg:inline">
               {profile.firstName} {profile.lastName}
             </span>
           </a>
@@ -89,7 +90,7 @@ export function SiteNav() {
             href={profile.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex h-12 items-center gap-2 rounded-full border px-5 text-[14px] font-medium backdrop-blur-xl transition-colors duration-500 hover:border-lime hover:bg-lime hover:text-on-lime ${
+            className={`group flex h-12 flex-none items-center gap-2 rounded-full border px-5 text-[14px] font-medium backdrop-blur-xl transition-colors duration-500 hover:border-lime hover:bg-lime hover:text-on-lime ${
               stuck ? "border-rule bg-surface/75" : "border-rule-2"
             }`}
           >
@@ -99,15 +100,29 @@ export function SiteNav() {
         </div>
       </header>
 
-      {/* The dock scrolls sideways when the links are wider than a small phone. */}
+      {/* Sized off the viewport so all six links fit from 360px up. Narrower
+          than that it scrolls sideways and keeps the active link in view. */}
       <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:hidden">
-        <SectionLinks active={active} className="max-w-full overflow-x-auto border-rule bg-surface/85 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] [scrollbar-width:none]" />
+        <SectionLinks
+          dense
+          active={active}
+          className="w-full max-w-[460px] overflow-x-auto border-rule bg-surface/90 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] [scrollbar-width:none]"
+        />
       </div>
     </>
   );
 }
 
-function SectionLinks({ active, className = "" }: { active: string | null; className?: string }) {
+function SectionLinks({
+  active,
+  dense = false,
+  className = "",
+}: {
+  active: string | null;
+  /** Spreads the links across the bar at a size that fits a phone. */
+  dense?: boolean;
+  className?: string;
+}) {
   const list = useRef<HTMLUListElement>(null);
   const [marker, setMarker] = useState<{ left: number; width: number } | null>(null);
 
@@ -132,8 +147,19 @@ function SectionLinks({ active, className = "" }: { active: string | null; class
     };
   }, [active]);
 
+  // Only does anything when the bar is wider than the screen.
+  useEffect(() => {
+    const bar = list.current?.parentElement;
+    const item = active ? list.current?.querySelector<HTMLElement>(`[data-id="${active}"]`)?.parentElement : null;
+    if (!bar || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({ left: item ? item.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2 : 0, behavior: "smooth" });
+  }, [active]);
+
   return (
-    <nav aria-label="Sections" className={`rounded-full border p-1.5 backdrop-blur-xl ${className}`}>
+    <nav
+      aria-label="Sections"
+      className={`rounded-full border backdrop-blur-xl ${dense ? "p-1" : "p-1.5"} ${className}`}
+    >
       <ul ref={list} className="relative flex">
         <li
           aria-hidden="true"
@@ -141,12 +167,14 @@ function SectionLinks({ active, className = "" }: { active: string | null; class
           style={marker ? { left: marker.left, width: marker.width } : { left: 0, width: 0, opacity: 0 }}
         />
         {navSections.map(({ id, label }) => (
-          <li key={id} className="relative">
+          <li key={id} className={`relative ${dense ? "flex-auto" : ""}`}>
             <a
               href={`#${id}`}
               data-id={id}
               aria-current={active === id ? "location" : undefined}
-              className={`block rounded-full px-4 py-2 text-[14px] font-medium whitespace-nowrap transition-colors duration-300 ${
+              className={`block rounded-full text-center font-medium whitespace-nowrap transition-colors duration-300 ${
+                dense ? "px-1.5 py-3 text-[clamp(11.5px,3.3vw,14px)]" : "px-4 py-2 text-[14px]"
+              } ${
                 active === id ? "text-on-lime" : "text-ink-2 hover:text-ink"
               }`}
             >

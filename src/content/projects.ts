@@ -19,8 +19,10 @@ export type Project = {
   /** Languages or platform, shown under the project name. */
   tech: string;
   blurb: string;
-  /** Repository, when one is public. Cards without one stay as they are. */
+  /** Repository, when one is public. Without one the card's mark reads "Unavailable". */
   repo?: string;
+  /** Gets a half-width card at the top of the full list. Keep these first, in pairs. */
+  featured?: boolean;
   domains: Domain[];
   /** Every project carries one: a capture where there was a UI, a drawing where there was not. */
   figure: Figure;
@@ -30,6 +32,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "ft_transcendence",
+    featured: true,
     tech: "Backend · real time",
     repo: "https://github.com/youssefachehboune/ft_transcendence",
     blurb:
@@ -43,6 +46,7 @@ export const projects: Project[] = [
   },
   {
     name: "hypertube",
+    featured: true,
     tech: "Frontend · streaming",
     repo: "https://github.com/zenon0777/HyperTube",
     blurb:

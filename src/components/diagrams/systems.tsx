@@ -45,8 +45,8 @@ export function MinishellDiagram() {
       <Arrow x1={238} y1={122} x2={238} y2={138} accent />
       <Note x={132} y={144} accent>pipe()</Note>
       <Note x={250} y={144}>dup2 → out</Note>
-      <Note x={12} y={144}>Each stage keeps its own fds,</Note>
-      <Note x={12} y={154}>so the exit status still matches bash.</Note>
+      <Note x={12} y={158}>Each stage keeps its own fds,</Note>
+      <Note x={12} y={168}>so the exit status still matches bash.</Note>
     </Frame>
   );
 }

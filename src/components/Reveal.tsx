@@ -6,6 +6,8 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   as?: ElementType;
+  /** Lets other parts of the page link straight to this block. */
+  id?: string;
 };
 
 /**
@@ -13,7 +15,7 @@ type RevealProps = {
  * below the fold. Anything already on screen (and everything, when JS is off or
  * reduced motion is requested) renders at its resting, visible state.
  */
-export function Reveal({ children, className = "", as: Tag = "div" }: RevealProps) {
+export function Reveal({ children, className = "", as: Tag = "div", id }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function Reveal({ children, className = "", as: Tag = "div" }: RevealProp
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`}>
+    <Tag ref={ref} id={id} className={`reveal ${className}`}>
       {children}
     </Tag>
   );

@@ -36,10 +36,10 @@ export function NetworkingDiagram() {
       <Box x={208} y={38} w={44} label="router" accent />
       <Arrow x1={230} y1={64} x2={230} y2={84} />
       <Box x={208} y={88} w={44} label="gw" />
-      <Arrow x1={252} y1={51} x2={276} y2={51} />
+      <Arrow x1={252} y1={51} x2={261} y2={51} />
       <Box x={262} y={38} w={50} label="10.0.2.0" sub="/24" />
-      <Note x={126} y={112}>mask too wide → no route</Note>
-      <Note x={126} y={124} accent>fix the mask, not the cable</Note>
+      <Note x={126} y={125}>mask too wide → no route</Note>
+      <Note x={126} y={136} accent>fix the mask, not the cable</Note>
       <Note x={126} y={150}>NetPractice</Note>
     </Frame>
   );
@@ -99,9 +99,9 @@ export function CloudDiagram() {
       <Box x={72} y={88} w={132} h={26} label="services + reverse proxy" />
       <Arrow x1={135} y1={114} x2={135} y2={132} />
       <Box x={82} y={136} w={106} h={24} label="persistent volume" dashed />
-      <Note x={200} y={96}>Destroy the box and</Note>
-      <Note x={200} y={106}>run the script again:</Note>
-      <Note x={200} y={116} accent>same stack, same data.</Note>
+      <Note x={214} y={96}>Destroy the box and</Note>
+      <Note x={214} y={106}>run the script again:</Note>
+      <Note x={214} y={116} accent>same stack, same data.</Note>
     </Frame>
   );
 }

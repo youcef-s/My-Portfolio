@@ -13,8 +13,8 @@ type SectionProps = {
 
 export function Section({ id, label, title, note, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-[88px] py-[clamp(64px,10vw,140px)]">
-      <Reveal className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+    <section id={id} className="scroll-mt-[88px] py-[clamp(52px,6.4vw,92px)]">
+      <Reveal className="mb-[clamp(30px,4vw,52px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <div>
           <p className="flex items-center gap-3 text-[12.5px] font-semibold uppercase tracking-[0.22em] text-accent">
             <span aria-hidden="true" className="h-px w-10 bg-accent" />

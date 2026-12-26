@@ -1,6 +1,6 @@
 /**
  * The site's glyphs, drawn inline rather than pulled from an icon package: there
- * are seven of them, they all inherit `currentColor`, and a dependency for that
+ * are only a few, they all inherit `currentColor`, and a dependency for that
  * would ship a font or a tree of components to save a few hundred bytes of path.
  *
  * The drawn icons share a 16-unit box and a 1.3 stroke so they sit at the same
@@ -86,6 +86,22 @@ export function ArrowUpRightIcon({ className }: IconProps) {
   return (
     <Stroked className={className}>
       <path d="M4.6 11.4 11.4 4.6M5.6 4.6h5.8v5.8" />
+    </Stroked>
+  );
+}
+
+export function ExpandIcon({ className }: IconProps) {
+  return (
+    <Stroked className={className}>
+      <path d="M9.6 2.4h4v4M13.6 2.4 9.2 6.8M6.4 13.6h-4v-4M2.4 13.6l4.4-4.4" />
+    </Stroked>
+  );
+}
+
+export function CloseIcon({ className }: IconProps) {
+  return (
+    <Stroked className={className}>
+      <path d="m3.6 3.6 8.8 8.8M12.4 3.6l-8.8 8.8" />
     </Stroked>
   );
 }
